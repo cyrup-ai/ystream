@@ -1,0 +1,9 @@
+# Cargo configuration for ystream project
+
+# Aliases for nextest
+[alias]
+nt = "nextest run"
+ntest = "nextest run"
+test-ci = "nextest run --profile ci"
+test-local = "nextest run --profile local"
+test-verbose = "nextest run --nocapture"

@@ -1,0 +1,50 @@
+# Nextest configuration for ystream
+# See https://nexte.st/docs/configuration/ for documentation
+
+[profile.default]
+# Run tests in parallel by default
+test-threads = "num-cpus"
+
+# Show output for failing tests
+failure-output = "immediate"
+success-output = "never"
+
+# Retry failed tests once to handle flaky tests
+retries = 1
+
+# Show all output for individual tests that take longer than 30 seconds
+slow-timeout = { period = "30s", terminate-after = 2, grace-period = "10s" }
+
+[profile.ci]
+# Configuration for CI environments
+# Don't fail fast in CI - run all tests to see all failures
+fail-fast = false
+
+# More verbose output in CI
+failure-output = "immediate-final"
+success-output = "never"
+
+# Longer timeout for CI
+slow-timeout = "120s"
+
+# More retries in CI to handle flaky network conditions
+retries = { backoff = "exponential", count = 3, delay = "1s", max-delay = "10s", jitter = true }
+
+# JUnit output for CI systems
+[profile.ci.junit]
+path = "junit.xml"
+
+[profile.local]
+# Configuration for local development
+# Fail fast locally to get quicker feedback
+fail-fast = true
+
+# Show more output locally for debugging
+failure-output = "immediate"
+success-output = "never"
+
+# Shorter timeout for local development
+slow-timeout = "30s"
+
+# No retries locally - we want to see real failures quickly
+retries = 0
